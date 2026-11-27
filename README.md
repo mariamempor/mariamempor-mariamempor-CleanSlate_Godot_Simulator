@@ -25,7 +25,7 @@
 
 <div align="center">  
 
-<video src="https://raw.githubusercontent.com/mariamempor/mariamempor-mariamempor-CleanSlate_Godot_Simulator/main/media/Clean_Slate_Teaser.mp4" controls muted playsinline width="100%">Seu navegador não suporta a reprodução de vídeo.</video>
+![Teaser oficial de Clean Slate](./media/Clean_Slate_Teaser_preview.gif)
 
 </div>
 
