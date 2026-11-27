@@ -25,9 +25,7 @@
 
 <div align="center">  
 
-<video src="https://raw.githubusercontent.com/mariamempor/mariamempor-mariamempor-CleanSlate_Godot_Simulator/main/media/Clean_Slate_Teaser.mp4" controls width="100%">Seu navegador não suporta a reprodução de vídeo.</video>
-
-[Baixar o teaser](./media/Clean_Slate_Teaser.mp4)
+<video src="https://raw.githubusercontent.com/mariamempor/mariamempor-mariamempor-CleanSlate_Godot_Simulator/main/media/Clean_Slate_Teaser.mp4" controls muted playsinline width="100%">Seu navegador não suporta a reprodução de vídeo.</video>
 
 </div>
 
