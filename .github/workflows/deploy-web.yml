@@ -1,0 +1,83 @@
+name: Export Godot game to Web and deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    container:
+      image: barichello/godot-ci:4.7.2
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Prepare Godot export templates
+        run: |
+          mkdir -p ~/.local/share/godot/export_templates
+          if [ -d /root/.local/share/godot/export_templates/4.7.2.stable ]; then
+            cp -a /root/.local/share/godot/export_templates/4.7.2.stable ~/.local/share/godot/export_templates/
+          fi
+          godot --version
+
+      - name: Set web renderer for this build
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+
+          path = Path("project.godot")
+          data = path.read_text()
+          data = re.sub(
+              r'(?m)^renderer/rendering_method=.*$',
+              'renderer/rendering_method="gl_compatibility"',
+              data,
+          )
+          if 'renderer/rendering_method="gl_compatibility"' not in data:
+              if re.search(r'(?m)^\[rendering\]\s*$', data):
+                  data = re.sub(
+                      r'(?m)^\[rendering\]\s*$',
+                      '[rendering]\nrenderer/rendering_method="gl_compatibility"',
+                      data,
+                      count=1,
+                  )
+              else:
+                  data += '\n[rendering]\nrenderer/rendering_method="gl_compatibility"\n'
+          path.write_text(data)
+          PY
+
+      - name: Import project assets
+        run: godot --headless --path . --editor --quit
+
+      - name: Export Web build
+        run: |
+          mkdir -p build/web
+          godot --headless --path . --export-release "Web" build/web/index.html
+          test -s build/web/index.html
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: build/web
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-24.04
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
