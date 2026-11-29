@@ -32,30 +32,7 @@ jobs:
           godot --version
 
       - name: Set web renderer for this build
-        run: |
-          python3 - <<'PY'
-          from pathlib import Path
-          import re
-
-          path = Path("project.godot")
-          data = path.read_text()
-          data = re.sub(
-              r'(?m)^renderer/rendering_method=.*$',
-              'renderer/rendering_method="gl_compatibility"',
-              data,
-          )
-          if 'renderer/rendering_method="gl_compatibility"' not in data:
-              if re.search(r'(?m)^\[rendering\]\s*$', data):
-                  data = re.sub(
-                      r'(?m)^\[rendering\]\s*$',
-                      '[rendering]\nrenderer/rendering_method="gl_compatibility"',
-                      data,
-                      count=1,
-                  )
-              else:
-                  data += '\n[rendering]\nrenderer/rendering_method="gl_compatibility"\n'
-          path.write_text(data)
-          PY
+        run: sed -i '/^\[rendering\]$/a renderer/rendering_method="gl_compatibility"' project.godot
 
       - name: Import project assets
         run: godot --headless --path . --editor --quit
