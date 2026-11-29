@@ -20,6 +20,11 @@ jobs:
     container:
       image: barichello/godot-ci:4.7.2
     steps:
+      - name: Install Linux font support
+        run: |
+          apt-get update -qq
+          apt-get install -y -qq libfontconfig1
+
       - name: Checkout repository
         uses: actions/checkout@v4
 
@@ -29,6 +34,7 @@ jobs:
           if [ -d /root/.local/share/godot/export_templates/4.7.2.stable ]; then
             cp -a /root/.local/share/godot/export_templates/4.7.2.stable ~/.local/share/godot/export_templates/
           fi
+          test -d ~/.local/share/godot/export_templates/4.7.2.stable
           godot --version
 
       - name: Set web renderer for this build
