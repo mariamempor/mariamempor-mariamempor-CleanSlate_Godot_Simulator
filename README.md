@@ -9,12 +9,18 @@
 
   [![Godot Engine](https://img.shields.io/badge/Godot_Engine-4.7_Stable-478cbf?style=for-the-badge&logo=godotengine&logoColor=white)](https://godotengine.org/)
   [![Linguagem](https://img.shields.io/badge/Linguagem-GDScript_2.0-478cbf?style=for-the-badge)](https://docs.godotengine.org/)
-  [![Plataforma](https://img.shields.io/badge/Plataforma-PC_%2F_Desktop-black?style=for-the-badge)](https://godotengine.org/)
+  [![Plataforma](https://img.shields.io/badge/Plataforma-Navegador_%2F_PC-black?style=for-the-badge)](https://godotengine.org/)
   [![Status](https://img.shields.io/badge/Status-Projeto_Acad%C3%Aamico-orange?style=for-the-badge)](#)
 
   <p align="center">
     <b>Jogo 3D de Estratégia, Gestão Financeira e Simulação de Sistemas em Godot Engine 4.7</b><br>
     Assuma o papel de um operador financeiro ilícito. Aloque recursos em empresas de fachada, gerencie laranjas, fure a malha fina da Receita Federal e escale sua operação pelo crime organizado.
+  </p>
+
+  <p align="center">
+    <a href="https://mariamempor.github.io/mariamempor-mariamempor-CleanSlate_Godot_Simulator/">
+      <img src="https://img.shields.io/badge/▶_JOGUE_NO_NAVEGADOR-ABRIR_JOGO-39b982?style=for-the-badge" alt="Jogue Clean Slate no navegador">
+    </a>
   </p>
 
 </div>
