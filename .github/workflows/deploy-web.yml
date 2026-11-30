@@ -37,8 +37,9 @@ jobs:
           test -d ~/.local/share/godot/export_templates/4.7.2.stable
           godot --version
 
-      - name: Set web renderer for this build
-        run: sed -i '/^\[rendering\]$/a renderer/rendering_method="gl_compatibility"' project.godot
+      - name: Set web renderer and mobile texture imports for this build
+        run: |
+          sed -i '/^\[rendering\]$/a renderer/rendering_method="gl_compatibility"\ntextures/vram_compression/import_etc2_astc=true' project.godot
 
       - name: Import project assets
         run: godot --headless --path . --editor --quit
